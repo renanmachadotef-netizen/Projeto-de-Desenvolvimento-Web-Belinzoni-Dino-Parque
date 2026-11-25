@@ -1,0 +1,14 @@
+# Backend (dino-api): Node/Express na porta 3001.
+# Fica nesta pasta (e nao dentro de "backend-belinzoni-dino-parque (2)")
+# para o Easypanel nao precisar de um caminho com espacos e parenteses.
+
+FROM node:22-alpine
+WORKDIR /app
+ENV NODE_ENV=production
+ENV PORT=3001
+COPY ["backend-belinzoni-dino-parque (2)/backend/package.json", "backend-belinzoni-dino-parque (2)/backend/package-lock.json", "./"]
+RUN npm ci --omit=dev
+COPY ["backend-belinzoni-dino-parque (2)/backend/", "./"]
+USER node
+EXPOSE 3001
+CMD ["node", "server.js"]

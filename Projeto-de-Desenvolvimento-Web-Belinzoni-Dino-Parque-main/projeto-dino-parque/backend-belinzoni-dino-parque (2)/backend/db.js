@@ -12,9 +12,14 @@ if (!process.env.DATABASE_URL) {
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const local = /localhost|127\.0\.0\.1/.test(process.env.DATABASE_URL);
 
+// DATABASE_SSL=false desliga o SSL (ex.: Postgres interno do Easypanel);
+// DATABASE_SSL=true liga. Sem a variavel, vale o comportamento antigo.
+const sslEnv = (process.env.DATABASE_SSL || "").trim().toLowerCase();
+const usarSsl = sslEnv === "false" ? false : sslEnv === "true" ? true : !local;
+
 export const pool = new pg.Pool({
   connectionString: process.env.DATABASE_URL,
-  ssl: local ? false : { rejectUnauthorized: false },
+  ssl: usarSsl ? { rejectUnauthorized: false } : false,
 });
 
 export async function iniciarBanco() {
